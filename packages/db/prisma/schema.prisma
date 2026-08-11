@@ -14,10 +14,11 @@ datasource db {
 
 model User{ 
   id        String       @id     @default(uuid())
-  adress    String
+  address    String       @unique
   usd_bal   Int
   positions Positions[]     //user can have mult Positions
   orders    OrderHistory[]
+  @@index([address])
 }
 
 
@@ -42,6 +43,9 @@ model Positions{
   type           PositionType
   user           User      @relation(fields :[userId] ,references:[id])
   market         Market       @relation(fields :[marketId] ,references:[id])
+  qty               Int
+  @@unique([userId, marketId, type])
+
 }
 
 model OrderHistory{
