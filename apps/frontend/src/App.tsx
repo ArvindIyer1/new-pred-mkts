@@ -1,14 +1,28 @@
-import axios from "axios";
-import { useSubapase } from "./hooks/useSupabase";
+import { useState, useEffect } from "react";
 import { useUser } from "./hooks/useUser";
-import { useEffect, useState } from "react";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import type { Market } from "./types";
+import { MarketList } from "./components/MarketList";
+import { MarketDetail } from "./components/MarketDetail";
+import { OrderForm } from "./components/OrderForm";
+import { Balance } from "./components/Balance";
+import { Positions } from "./components/Positions";
+import { OrderHistory } from "./components/OrderHistory";
+import { SplitMerge } from "./components/SplitMerge";
+import "./App.css";
 
+declare global {
+  interface Window {
+    solflare?: any;
+  }
+}
 
-function App(){
-  const [supabase,setSupabase] = useState(createClient("https://iehohsndkywvjkweobfx.supabase.co","sb_publishable_JfQVEY_Cs6xuL-jZGImhWg_fTCbYsPX"))
-  return <AppWrapper supabase = {supabase}></AppWrapper>
+function App() {
+  const [supabase] = useState(createClient(
+    "https://iehohsndkywvjkweobfx.supabase.co",
+    "sb_publishable_JfQVEY_Cs6xuL-jZGImhWg_fTCbYsPX"
+  ));
+  return <AppWrapper supabase={supabase} />;
 }
 
 function AppWrapper({ supabase }: { supabase: SupabaseClient }) {
@@ -35,7 +49,7 @@ function AppWrapper({ supabase }: { supabase: SupabaseClient }) {
 
   const fetchMarkets = async () => {
     try {
-      const response = await fetch("http://localhost:3000/markets");
+      const response = await fetch("http://localhost:3000/market");
       const data = await response.json();
       const nextMarkets = data.markets || [];
       setMarkets(nextMarkets);
@@ -186,34 +200,4 @@ function AppWrapper({ supabase }: { supabase: SupabaseClient }) {
   );
 }
 
-
-// function App() {
-//   const { claims } = useUser();
-//   const supabase =  useSubapase();
-//   return <div>
-//     {!claims && <button onClick={async () => {
-//       await supabase.auth.signInWithWeb3({
-//         chain: "solana",
-//         statement: "I confirm that I am the owner of this wallet",
-//       })
-//     }}> Signin with Solana</button> }
-
-//     {claims && <button onClick={ async() => {
-//       await supabase.auth.signOut();
-//     }}>Log Out </button>}
-
-//     <button onClick={async () =>{
-//       await supabase.auth.getSession().then(r => {
-//         axios.post("http:localhost:3000/buy", {
-
-//         },{
-//           headers:{
-//             Authorization: r.data.session?.access_token
-//           }
-//         })
-//       })
-//     }}>Click here to buy</button>
-//   </div>
-// }
-
-export default App
+export default App;

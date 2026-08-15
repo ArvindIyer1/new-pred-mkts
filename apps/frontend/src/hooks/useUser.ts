@@ -1,26 +1,24 @@
-import { useState } from "react";
-import { useEffect } from 'react';
-import { useSubapase } from "./useSupabase";
+import { SupabaseClient } from "@supabase/supabase-js"
+import { useEffect, useState } from "react";
 
 
-export function useUser() {
-  const [claims,setClaims] = useState(null);
-  const supabase = useSubapase();
-  useEffect(() => {
-    supabase.auth.getClaims().then(({data : {claims}}) => {
-      setClaims(claims);
-    })
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange(() => {
-      supabase.auth.getClaims().then(({ data: { claims } }) => {
-        setClaims(claims)
-      })
-    })
-    return () => subscription.unsubscribe();
-  },[])
+export function useUser(supabase: SupabaseClient) {
+    const [claims, setClaims] = useState<any>(null);
 
-  return {
-    claims
-  }
+    useEffect(() => {
+        const {
+            data: { subscription },
+        } = supabase.auth.onAuthStateChange(() => {
+            supabase.auth.getClaims().then(({ data }) => {
+                setClaims(data?.claims || null)
+            }).catch(e => console.log(e));
+        })
+
+        return () => subscription.unsubscribe()
+    }, [supabase])
+
+    return {
+        claims
+    }
+
 }

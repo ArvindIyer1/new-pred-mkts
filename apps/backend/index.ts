@@ -3,7 +3,7 @@ import {uuid} from "uuidv4";
 import cors from 'cors';
 import { middleware } from './middleware';
 import { prisma } from 'db';
-import { CreateOrderSchema, SplitSchema, type OrderBook } from "./types";
+import { CreateOrderSchema, OfframpSchema, OnrampSchema, SplitSchema, type OrderBook } from "./types";
 
 const app = express();
 app.use(express.json());

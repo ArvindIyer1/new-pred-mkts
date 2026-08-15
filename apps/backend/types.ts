@@ -17,4 +17,12 @@ export const  SplitSchema = z.object({
   marketId : z.string(),
   amount : z.number()
 
+});
+
+export const OnrampSchema = z.object({
+  amount: z.number() // amount in USD (e.g., 100.50)
+})
+
+export const OfframpSchema = z.object({
+  amount: z.number() // amount in USD (e.g., 100.50)
 })
