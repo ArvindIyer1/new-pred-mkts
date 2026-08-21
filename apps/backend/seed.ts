@@ -1,5 +1,6 @@
 import { prisma } from "db";
-import { uuid } from "uuidv4";
+
+const uuid = () => crypto.randomUUID();
 
 const emptyOrderbook = {};
 
@@ -72,11 +73,10 @@ const users = [
 async function seed() {
   console.log("Starting seed...");
 
-  // Clean existing data
+  // Reset market data only — keep real users created via wallet login
   await prisma.orderHistory.deleteMany();
   await prisma.positions.deleteMany();
   await prisma.market.deleteMany();
-  await prisma.user.deleteMany();
 
   console.log("Creating markets...");
   for (const market of markets) {
@@ -85,18 +85,22 @@ async function seed() {
     });
   }
 
-  console.log("Creating users...");
-  for (const user of users) {
-    await prisma.user.create({
-      data: user,
-    });
-  }
+  console.log("Creating demo users...");
+  const seededUsers = await Promise.all(
+    users.map((user) =>
+      prisma.user.upsert({
+        where: { address: user.address },
+        update: { usd_bal: user.usd_bal },
+        create: user,
+      })
+    )
+  );
 
   // Create some sample orders and positions
   const market = markets[0]!;
-  const user1 = users[0]!;
-  const user2 = users[1]!;
-  const user3 = users[2]!;
+  const user1 = seededUsers[0]!;
+  const user2 = seededUsers[1]!;
+  const user3 = seededUsers[2]!;
 
   console.log("Creating sample positions...");
   // User1 buys Yes shares in market 1

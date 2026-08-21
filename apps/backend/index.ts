@@ -20,6 +20,33 @@ function parseOrderbook(orderbook: unknown): OrderBook {
   return {};
 }
 
+function formatMarket(market: {
+  id: string;
+  title: string;
+  description: string;
+  resolutionDesc: string;
+  yesOrdBook: unknown;
+  NoOrdBook: unknown;
+  totalQty: number;
+}) {
+  return {
+    id: market.id,
+    title: market.title,
+    description: market.description,
+    resolutionDescription: market.resolutionDesc,
+    yesOrderbook: market.yesOrdBook,
+    noOrderbook: market.NoOrdBook,
+    totalQty: market.totalQty,
+  };
+}
+
+async function listMarkets() {
+  const markets = await prisma.market.findMany({
+    orderBy: { title: "asc" },
+  });
+  return markets.map(formatMarket);
+}
+
 app.post("/order",middleware,async (req,res) => {
   const {success,data} = CreateOrderSchema.safeParse(req.body);
   const userId:string = req.userId;
@@ -578,17 +605,25 @@ app.post("/order",middleware,async (req,res) => {
 
 });
 
-app.get("/market",async(req,res)=>{
+app.get("/markets", async (_req, res) => {
+  res.json({ markets: await listMarkets() });
+});
+
+app.get("/market", async (req, res) => {
+  const marketId = req.query.marketId as string | undefined;
+
+  if (!marketId) {
+    return res.json({ markets: await listMarkets() });
+  }
+
   const market = await prisma.market.findFirst({
-    where:{
-      id : req.query.marketId as string
-    }
+    where: { id: marketId },
   });
 
   res.json({
-    market
-  })
-})
+    market: market ? formatMarket(market) : null,
+  });
+});
 
 app.post("/split",middleware,async (req,res) => {
   const {data,success} = SplitSchema.safeParse(req.body);
@@ -919,4 +954,6 @@ app.post("/offramp", middleware, async (req, res) => {
   }
 });
 
-app.listen(3000);
+app.listen(3000, () => {
+  console.log("Backend listening on http://localhost:3000");
+});
