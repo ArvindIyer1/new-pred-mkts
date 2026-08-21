@@ -8,7 +8,7 @@ const markets = [
     id: uuid(),
     title: "Will Bitcoin reach $100,000 by end of 2025?",
     description: "This market resolves to Yes if Bitcoin trades at or above $100,000 on any major exchange before December 31, 2025.",
-    resolutionDescription: "Based on Bitcoin price on CoinMarketCap or similar major exchange",
+    resolutionDesc: "Based on Bitcoin price on CoinMarketCap or similar major exchange",
     yesOrdBook: emptyOrderbook,
     NoOrdBook: emptyOrderbook,
     totalQty: 0,
@@ -17,7 +17,7 @@ const markets = [
     id: uuid(),
     title: "Will AI pass Turing test by 2026?",
     description: "This market resolves to Yes if an AI system is widely recognized as passing the Turing test by end of 2026.",
-    resolutionDescription: "Based on consensus from major AI research organizations",
+    resolutionDesc: "Based on consensus from major AI research organizations",
     yesOrdBook: emptyOrderbook,
     NoOrdBook: emptyOrderbook,
     totalQty: 0,
@@ -26,7 +26,7 @@ const markets = [
     id: uuid(),
     title: "Will SpaceX land humans on Mars by 2030?",
     description: "This market resolves to Yes if SpaceX successfully lands humans on Mars before January 1, 2030.",
-    resolutionDescription: "Based on official SpaceX announcements and independent verification",
+    resolutionDesc: "Based on official SpaceX announcements and independent verification",
     yesOrdBook: emptyOrderbook,
     NoOrdBook: emptyOrderbook,
     totalQty: 0,
@@ -35,7 +35,7 @@ const markets = [
     id: uuid(),
     title: "Will Ethereum 2.0 be fully implemented by 2025?",
     description: "This market resolves to Yes if Ethereum completes its full transition to proof-of-stake and all planned upgrades by end of 2025.",
-    resolutionDescription: "Based on official Ethereum Foundation announcements",
+    resolutionDesc: "Based on official Ethereum Foundation announcements",
     yesOrdBook: emptyOrderbook,
     NoOrdBook: emptyOrderbook,
     totalQty: 0,
@@ -44,7 +44,7 @@ const markets = [
     id: uuid(),
     title: "Will a COVID-19 vaccine be available by 2025?",
     description: "This market resolves to Yes if an FDA-approved COVID-19 vaccine is available to the public by end of 2025.",
-    resolutionDescription: "Based on FDA approval announcements",
+    resolutionDesc: "Based on FDA approval announcements",
     yesOrdBook: emptyOrderbook,
     NoOrdBook: emptyOrderbook,
     totalQty: 0,
@@ -55,17 +55,17 @@ const users = [
   {
     id: uuid(),
     address: "0x1234567890123456789012345678901234567890",
-    usdBalance: 10000, // $100.00
+    usd_bal: 10000, // $100.00
   },
   {
     id: uuid(),
     address: "0x0987654321098765432109876543210987654321",
-    usdBalance: 15000, // $150.00
+    usd_bal: 15000, // $150.00
   },
   {
     id: uuid(),
     address: "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd",
-    usdBalance: 20000, // $200.00
+    usd_bal: 20000, // $200.00
   },
 ];
 
@@ -93,10 +93,10 @@ async function seed() {
   }
 
   // Create some sample orders and positions
-  const market = markets[0];
-  const user1 = users[0];
-  const user2 = users[1];
-  const user3 = users[2];
+  const market = markets[0]!;
+  const user1 = users[0]!;
+  const user2 = users[1]!;
+  const user3 = users[2]!;
 
   console.log("Creating sample positions...");
   // User1 buys Yes shares in market 1
@@ -352,7 +352,7 @@ async function seed() {
   });
 
   // Add liquidity to second market as well with proper pricing
-  const market2 = markets[1];
+  const market2 = markets[1]!;
   const yesOrdBook2 = {
     "57": {
       availableQty: 120,

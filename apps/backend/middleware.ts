@@ -4,17 +4,24 @@ import type { NextFunction, Request, Response } from "express";
 const supabase = createClient("https://iehohsndkywvjkweobfx.supabase.co",process.env.SUPABASE_SECRET_KEY!);
 
 export async function middleware(req:Request,res:Response,next:NextFunction){
-  const token = req.headers.authorization;
+
+  const authHeader = req.headers.authorization;
+  if (!authHeader?.startsWith("Bearer ")) {
+    return res.status(403).json({ msg: "No token" });
+  }
+  const token = authHeader.split(" ")[1];
 
   try{
     const { data : {user},error} = await supabase.auth.getUser(token);
+    console.log("Metadata:", user?.user_metadata);
+    console.log("Address:", user?.user_metadata?.custom_claims?.address);
     const address:string = user?.user_metadata.custom_claims.address;
     const userDb =await prisma.user.upsert({
       where:{
         address : address
       },
       update:{
-        adress : address
+        address : address
       },
       create:{
         address : address,
